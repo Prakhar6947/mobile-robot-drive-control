@@ -1,0 +1,23 @@
+# Local archive folder (excluded from GitHub)
+Trash/
+
+# MATLAB & Simulink temporary/generated files
+*.asv
+*.autosave
+*.mat
+slprj/
+*.slxc
+*.mex*
+
+# C++ build artifacts & executables
+build/
+cpp/build/
+*.o
+*.out
+robot_pid_controller
+cpp/robot_pid_controller
+
+# OS & editor clutter
+.DS_Store
+.vscode/
+.idea/
