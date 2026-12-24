@@ -7,7 +7,7 @@
 int main() {
     // 1. Actuator saturation clamps output within +/-24 V
     {
-        DiscretePID pid(18.5, 95.0, 0.45, 0.005, 0.01);
+        DiscretePID pid(8.6191, 66.3329, -0.0621, 1.0 / 7.1892, 0.01);
         const double u_pos = pid.compute(10.0, 0.0);
         assert(u_pos == 24.0);
         const double u_neg = pid.compute(-10.0, 0.0);
@@ -16,7 +16,7 @@ int main() {
 
     // 2. Zero error at steady state produces zero command
     {
-        DiscretePID pid(18.5, 95.0, 0.45, 0.005, 0.01);
+        DiscretePID pid(8.6191, 66.3329, -0.0621, 1.0 / 7.1892, 0.01);
         const double u = pid.compute(0.0, 0.0);
         assert(std::abs(u) < 1e-12);
     }
@@ -36,7 +36,7 @@ int main() {
     // 4. Closed-loop DC drive converges to 1.0 m/s despite 0.9 N*m payload step
     {
         const double ts = 0.01;
-        DiscretePID pid(18.5, 95.0, 0.45, 0.005, ts);
+        DiscretePID pid(8.6191, 66.3329, -0.0621, 1.0 / 7.1892, ts);
         const double Ra = 1.2, La = 0.005, Kt = 0.35, Ke = 0.35;
         const double Jeq = 0.045, beq = 0.08, rw = 0.10;
 

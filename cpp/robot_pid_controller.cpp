@@ -4,10 +4,10 @@
 #include <iostream>
 
 int main() {
-    // 100 Hz control loop (Ts = 0.01 s)
-    // Replace these 4 gains with the exact values printed by C_opt in MATLAB
+    // 100 Hz control loop (Ts = 0.01 s) with C_opt gains from MATLAB pidtune
+    // Kp=8.6191, Ki=66.3329, Kd=-0.0621, N=7.1892 (Tf = 1/N ≈ 0.1391 s)
     const double ts = 0.01;
-    DiscretePID pid(/*Kp=*/18.5, /*Ki=*/95.0, /*Kd=*/0.45, /*Tf=*/0.005, ts);
+    DiscretePID pid(/*Kp=*/8.6191, /*Ki=*/66.3329, /*Kd=*/-0.0621, /*Tf=*/1.0 / 7.1892, ts);
 
     // Physical DC drive parameters matching Robot_Plant.m
     const double Ra = 1.2, La = 0.005, Kt = 0.35, Ke = 0.35;
