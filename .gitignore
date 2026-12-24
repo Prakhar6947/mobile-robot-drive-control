@@ -21,3 +21,8 @@ cpp/robot_pid_controller
 .DS_Store
 .vscode/
 .idea/
+# Additional test & OS artifacts
+test_pid
+cpp/test_pid
+*.exe
+Thumbs.db
